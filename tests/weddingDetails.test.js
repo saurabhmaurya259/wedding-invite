@@ -31,50 +31,19 @@ test('wedding invitation configuration has the required core details', () => {
   assert.equal(weddingDetails.calendar.timeZone, 'Asia/Kolkata');
 });
 
-test('events have unique ids and valid calendar data', () => {
-  const ids = weddingDetails.events.map((event) => event.id);
-  assert.equal(new Set(ids).size, ids.length);
-
-  for (const event of weddingDetails.events) {
-    assert.ok(event.title);
-    assert.ok(event.date);
-    assert.ok(event.time);
-    assert.ok(event.venue);
-    assert.ok(event.address);
-    assert.ok(event.mapLink);
-    assert.ok(event.gcal.startsWith('https://calendar.google.com/'));
-    assert.match(new URL(event.gcal).searchParams.get('details'), /AxiomForgeCo/);
-    assert.ok(event.outlook.startsWith('https://outlook.live.com/'));
-
-    const start = parseUtc(event.icsStart);
-    const end = parseUtc(event.icsEnd);
-    assert.ok(Number.isFinite(start.getTime()));
-    assert.ok(end > start);
-
-    const dates = new URL(event.gcal).searchParams.get('dates');
-    assert.equal(dates, event.icsStart + '/' + event.icsEnd);
-
-    assert.equal(new Date(new URL(event.outlook).searchParams.get('startdt')).getTime(), start.getTime());
-    assert.equal(new Date(new URL(event.outlook).searchParams.get('enddt')).getTime(), end.getTime());
-  }
-});
-
-test('UTC calendar values match the date and time displayed to Indian guests', () => {
-  for (const event of weddingDetails.events) {
-    const local = timeParts(parseUtc(event.icsStart));
-    const [dayToken, monthName, year] = event.date.split(' ');
-    const dayNumber = Number(dayToken.replace('st', '').replace('nd', '').replace('rd', '').replace('th', ''));
-    assert.ok(Number.isInteger(dayNumber), 'Unexpected date label: ' + event.date);
-
-    const day = String(dayNumber).padStart(2, '0');
-    const month = String(new Date(monthName + ' 1, ' + year).getMonth() + 1).padStart(2, '0');
-    const date = year + '-' + month + '-' + day;
-    const localDate = local.year + '-' + local.month + '-' + local.day;
-    const localTime = local.hour + ':' + local.minute + ' ' + local.dayPeriod;
-
-    assert.equal(localDate, date, event.title + ' local date');
-    assert.equal(localTime, event.time, event.title + ' local time');
-  }
+test('the confirmed wedding date and venue are displayed without invented event times', () => {
+  assert.equal(weddingDetails.events.length, 1);
+  const [event] = weddingDetails.events;
+  assert.equal(event.title, 'Wedding');
+  assert.equal(event.date, '29th Jan 2027');
+  assert.equal(event.time, 'Time to be announced');
+  assert.equal(event.venue, 'Royal Orchid Resort');
+  assert.equal(event.address, 'Barabanki, Uttar Pradesh');
+  assert.equal(event.mapLink, weddingDetails.venue.mapLink);
+  assert.equal(event.gcal, undefined);
+  assert.equal(event.outlook, undefined);
+  assert.equal(event.icsStart, undefined);
+  assert.equal(event.icsEnd, undefined);
 });
 
 test('RSVP defaults and contact details are internally consistent', () => {
