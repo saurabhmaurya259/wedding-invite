@@ -2,25 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { weddingDetails } from '../src/data/weddingDetails.js';
 
-function parseUtc(value) {
-  const text = value.slice(0, 4) + '-' + value.slice(4, 6) + '-' + value.slice(6, 8)
-    + 'T' + value.slice(9, 11) + ':' + value.slice(11, 13) + ':' + value.slice(13, 15) + 'Z';
-  return new Date(text);
-}
-
-function timeParts(date) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: weddingDetails.calendar.timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  }).formatToParts(date);
-  return Object.fromEntries(parts.map((part) => [part.type, part.value]));
-}
-
 test('wedding invitation configuration has the required core details', () => {
   assert.ok(weddingDetails.couple.brideName);
   assert.ok(weddingDetails.couple.groomName);
