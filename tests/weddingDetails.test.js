@@ -61,8 +61,8 @@ test('RSVP defaults and contact details are internally consistent', () => {
   assert.ok(weddingDetails.rsvp.phonePlaceholder);
   assert.ok(weddingDetails.contact.name);
   assert.ok(weddingDetails.contact.relationship);
-  assert.ok(weddingDetails.contact.phone.startsWith('+'));
-  assert.equal(weddingDetails.contact.whatsapp, weddingDetails.contact.phone.slice(1));
+  assert.equal(weddingDetails.contact.phone, undefined);
+  assert.equal(weddingDetails.contact.whatsapp, undefined);
 });
 
 test('family, venue, and asset configuration is complete', () => {
