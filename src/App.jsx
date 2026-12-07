@@ -776,42 +776,44 @@ export default function App() {
                         <span>Directions</span>
                       </a>
 
-                      <div className="relative w-full sm:w-auto">
-                        <button
-                          onClick={() => setOpenCalendarId(openCalendarId === ev.id ? null : ev.id)}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
-                        >
-                          <Calendar size={11} />
-                          <span>Calendar</span>
-                        </button>
-
-                        {openCalendarId === ev.id && (
-                          <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 w-36 sm:w-44 bg-white rounded-xl shadow-2xl border border-[#d4af37]/50 py-1.5 z-40 text-left text-[10px] sm:text-xs font-semibold">
-                            <a
-                              href={ev.gcal}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
-                            >
-                              Google Calendar
-                            </a>
-                            <a
-                              href={ev.outlook}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
-                            >
-                              Outlook Calendar
-                            </a>
-                            <button
-                              onClick={() => downloadIcs(ev)}
-                              className="w-full text-left block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d] cursor-pointer"
-                            >
-                              Apple / iCal
-                            </button>
-                          </div>
-                        )}
-                      </div>
+                      {ev.gcal && ev.outlook && ev.icsStart && ev.icsEnd && (
+                        <div className="relative w-full sm:w-auto">
+                          <button
+                            onClick={() => setOpenCalendarId(openCalendarId === ev.id ? null : ev.id)}
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
+                          >
+                            <Calendar size={11} />
+                            <span>Calendar</span>
+                          </button>
+  
+                          {openCalendarId === ev.id && (
+                            <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 w-36 sm:w-44 bg-white rounded-xl shadow-2xl border border-[#d4af37]/50 py-1.5 z-40 text-left text-[10px] sm:text-xs font-semibold">
+                              <a
+                                href={ev.gcal}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
+                              >
+                                Google Calendar
+                              </a>
+                              <a
+                                href={ev.outlook}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
+                              >
+                                Outlook Calendar
+                              </a>
+                              <button
+                                onClick={() => downloadIcs(ev)}
+                                className="w-full text-left block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d] cursor-pointer"
+                              >
+                                Apple / iCal
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </Card3D>
@@ -1025,24 +1027,26 @@ export default function App() {
                 <p className="text-sm sm:text-base font-bold text-[#4a1515]">{weddingDetails.contact.name}</p>
                 <p className="text-xs text-stone-500">{weddingDetails.contact.relationship}</p>
               </div>
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={`tel:${weddingDetails.contact.phone}`}
-                  aria-label={`Call ${weddingDetails.contact.relationship}`}
-                  className="w-9 h-9 rounded-full bg-[#fcecd8] text-[#8b3103] flex items-center justify-center hover:bg-[#f5d9b8] transition"
-                >
-                  <Phone size={16} />
-                </a>
-                <a
-                  href={`https://wa.me/${weddingDetails.contact.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`WhatsApp ${weddingDetails.contact.relationship}`}
-                  className="w-9 h-9 rounded-full bg-[#fcecd8] text-[#8b3103] flex items-center justify-center hover:bg-[#f5d9b8] transition"
-                >
-                  <MessageCircle size={16} />
-                </a>
-              </div>
+              {(weddingDetails.contact.phone || weddingDetails.contact.whatsapp) && (
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={`tel:${weddingDetails.contact.phone}`}
+                    aria-label={`Call ${weddingDetails.contact.relationship}`}
+                    className="w-9 h-9 rounded-full bg-[#fcecd8] text-[#8b3103] flex items-center justify-center hover:bg-[#f5d9b8] transition"
+                  >
+                    <Phone size={16} />
+                  </a>
+                  <a
+                    href={`https://wa.me/${weddingDetails.contact.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp ${weddingDetails.contact.relationship}`}
+                    className="w-9 h-9 rounded-full bg-[#fcecd8] text-[#8b3103] flex items-center justify-center hover:bg-[#f5d9b8] transition"
+                  >
+                    <MessageCircle size={16} />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </Card3D>
