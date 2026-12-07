@@ -43,10 +43,8 @@ export const weddingDetails = {
     teamOptions: ['Team Muskan', 'Team Swastik', 'Team Both!'],
   },
   contact: {
-    name: 'Shri D. S. Dubey',
-    relationship: "Bride's Father",
-    phone: '+919876543210',
-    whatsapp: '919876543210',
+    name: 'Contact details to be announced',
+    relationship: 'Family contact',
   },
   calendar: {
     timeZone: 'Asia/Kolkata',
