@@ -680,7 +680,7 @@ export default function App() {
       {/* ========================================================= */}
       <section
         aria-label="वैवाहिक स्थल एवं अतिथि पुष्टि"
-        className="relative w-full py-14 sm:py-20 px-4 bg-[#fdf1e2] overflow-hidden flex flex-col items-center justify-center gap-3 sm:gap-5 md:flex-row md:items-stretch md:gap-6 md:px-8"
+        className="relative w-full py-14 sm:py-20 px-4 bg-[#fdf1e2] overflow-hidden flex flex-col items-center justify-center gap-3 sm:gap-5 lg:flex-row lg:items-start lg:gap-6 lg:px-8"
       >
         {[
           'top-8 left-[8%]',
@@ -700,35 +700,41 @@ export default function App() {
           </span>
         ))}
 
-        <Card3D className="relative z-10 w-full max-w-lg mx-auto my-4 md:my-0 md:w-[36%] md:max-w-[410px] md:mx-0">
-          <div className="h-full bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border-2 border-[#d4af37]/50 shadow-xl">
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-2 block w-full max-w-[350px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">वैवाहिक स्थल</h2>
-            <h3 className="text-xl sm:text-2xl font-bold text-[#4a0d0d]">{venueName}</h3>
-            <p className="text-xs sm:text-sm text-[#4a0d0d] my-2 leading-relaxed">
-              {venueAddress}
-            </p>
-            <a
-              href={venueMapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 rounded-full bg-[#801b1b] text-white text-xs uppercase tracking-normal font-semibold hover:bg-[#5e1212] transition shadow-md"
-            >
-              <MapPin size={14} />
-              <span>स्थान का मार्ग देखें</span>
-            </a>
-            <div className="mt-4 border-t border-amber-900/15 pt-3 text-left">
-              <h3 lang="hi" className="font-sanskrit my-1 block w-full max-w-[250px] text-lg font-bold tracking-normal text-[#801b1b]">बारात प्रस्थान</h3>
-              <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.date} · {weddingDetails.baraat.time}</p>
-              <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.description}</p>
-              <p className="text-xs font-semibold text-[#4a0d0d] mt-2">स्वागताकांक्षी</p>
-              {weddingDetails.welcome.hosts.map((host) => <p key={host} className="text-xs text-[#4a0d0d]">{host}</p>)}
-              <p className="text-xs font-semibold text-[#4a0d0d] mt-2">दर्शनाभिलाषी</p>
-              {weddingDetails.welcome.viewers.map((person) => <p key={person} className="text-xs text-[#4a0d0d]">{person}</p>)}
-            </div>
-          </div>
-        </Card3D>
+        <article lang="hi" className="relative z-10 w-full max-w-[540px] lg:flex-1 lg:max-w-[510px] rounded-3xl border-2 border-[#bc8b39] bg-[#fffdf8] px-4 py-7 sm:p-8 text-center text-[#391710] tracking-normal shadow-xl">
+          <h2 className="text-xl font-bold text-[#801b1b]">वैवाहिक स्थल</h2>
+          <h3 className="mt-2 text-2xl sm:text-3xl font-bold leading-snug">{venueName}</h3>
+          <p className="mt-2 text-base sm:text-lg font-medium leading-relaxed">{venueAddress}</p>
+          <a
+            href={venueMapLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 mt-4 px-6 py-3 rounded-full bg-[#801b1b] text-white text-base font-bold hover:bg-[#5e1212] shadow-md"
+          >
+            <MapPin size={19} aria-hidden="true" />
+            <span>स्थान का मार्ग देखें</span>
+          </a>
 
-        <Card3D className="relative z-10 w-full max-w-[540px] md:flex-1 md:max-w-[680px]">
+          <div className="mt-6 rounded-2xl border border-[#dbb56f] bg-[#fff2dc] px-4 py-5">
+            <h3 className="text-2xl font-bold text-[#801b1b]">बारात प्रस्थान</h3>
+            <p className="mt-2 text-lg font-semibold">{weddingDetails.baraat.date}</p>
+            <p className="mt-1 text-xl font-bold text-[#801b1b]">{weddingDetails.baraat.time}</p>
+            <p className="mt-3 border-t border-[#dbb56f] pt-3 text-left text-base sm:text-lg font-medium leading-7 sm:leading-8">{weddingDetails.baraat.description}</p>
+          </div>
+
+          {[
+            ['स्वागताकांक्षी', weddingDetails.welcome.hosts],
+            ['दर्शनाभिलाषी', weddingDetails.welcome.viewers],
+          ].map(([heading, names]) => (
+            <div key={heading} className="mt-5 last:border-t last:border-[#dbb56f] last:pt-5">
+              <h3 className="text-xl font-bold text-[#801b1b]">{heading}</h3>
+              <ul className="mt-2 space-y-1 text-base sm:text-lg font-medium leading-7">
+                {names.map(name => <li key={name}>{name}</li>)}
+              </ul>
+            </div>
+          ))}
+        </article>
+
+        <Card3D className="relative z-10 w-full max-w-[540px] lg:flex-1 lg:max-w-[680px]">
           <div className="bg-white rounded-[28px] shadow-[0_18px_50px_rgba(107,45,20,0.12)] p-6 sm:p-9 text-left font-sans border border-[#f3cfc6]/40">
             <h2 lang="hi" className="font-sanskrit mx-auto mb-5 block w-full max-w-[470px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b]">कृपया अपनी उपस्थिति की पुष्टि करें</h2>
 
