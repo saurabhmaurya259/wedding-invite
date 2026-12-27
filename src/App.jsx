@@ -321,7 +321,7 @@ export default function App() {
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleOpenInvitation}
-              className="px-8 py-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#4a0d0d] font-bold text-sm sm:text-base uppercase tracking-widest shadow-[0_10px_30px_rgba(212,175,55,0.4)] cursor-pointer"
+              className="px-8 py-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#4a0d0d] font-bold text-sm sm:text-base uppercase tracking-normal shadow-[0_10px_30px_rgba(212,175,55,0.4)] cursor-pointer"
             >
               निमंत्रण खोलें ✨
             </motion.button>
@@ -382,15 +382,15 @@ export default function App() {
           style={{ y: titleY }}
           className="absolute top-[12%] sm:top-[13%] md:top-[6%] z-20 w-full px-4 text-center select-none pointer-events-none"
         >
-          <p className="mb-2 text-[9px] sm:text-xs uppercase tracking-[0.28em] font-semibold text-[#8b4b22] drop-shadow-sm">
+          <p className="mb-2 text-[9px] sm:text-xs uppercase tracking-normal font-semibold text-[#8b4b22] drop-shadow-sm">
             अपने परिवारों के साथ
           </p>
           <h1 aria-label={`${brideName} एवं ${groomName}`} className="flex flex-col items-center drop-shadow-[0_2px_10px_rgba(255,247,230,0.85)] leading-[0.88]">
-            <span lang="hi" className="font-sanskrit block w-[min(84vw,430px)] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-wide text-[#7b351a] drop-shadow-[0_2px_8px_rgba(255,247,230,0.95)]">{brideName}</span>
+            <span lang="hi" className="font-sanskrit block w-[min(84vw,430px)] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-normal text-[#7b351a] drop-shadow-[0_2px_8px_rgba(255,247,230,0.95)]">{brideName}</span>
             <span className="my-1 font-serif text-2xl sm:text-3xl md:text-3xl text-[#b88428]">&amp;</span>
-            <span lang="hi" className="font-sanskrit block w-[min(84vw,430px)] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-wide text-[#7b351a] drop-shadow-[0_2px_8px_rgba(255,247,230,0.95)]">{groomName}</span>
+            <span lang="hi" className="font-sanskrit block w-[min(84vw,430px)] text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-normal text-[#7b351a] drop-shadow-[0_2px_8px_rgba(255,247,230,0.95)]">{groomName}</span>
           </h1>
-          <p className="mt-3 text-[9px] sm:text-xs uppercase tracking-[0.24em] text-[#87542d] font-semibold">
+          <p className="mt-3 text-[9px] sm:text-xs uppercase tracking-normal text-[#87542d] font-semibold">
             {dateLabel}
           </p>
         </motion.div>
@@ -410,7 +410,7 @@ export default function App() {
         <motion.div
           animate={{ y: [0, 7, 0], opacity: [0.65, 1, 0.65] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-5 z-30 rounded-full border border-[#b9853d]/50 bg-[#fff7e8]/70 px-4 py-2 text-[9px] uppercase tracking-[0.22em] text-[#7d452a] backdrop-blur-sm"
+          className="absolute bottom-5 z-30 rounded-full border border-[#b9853d]/50 bg-[#fff7e8]/70 px-4 py-2 text-[9px] uppercase tracking-normal text-[#7d452a] backdrop-blur-sm"
         >
           आगे देखने के लिए नीचे जाएँ
         </motion.div>
@@ -458,9 +458,9 @@ export default function App() {
               <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto pb-2">
                 {weddingDetails.invitation.request}
               </p>
-              <p lang="hi" className="font-sanskrit mx-auto block w-[min(82vw,360px)] py-0.5 text-2xl sm:text-3xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">{brideName}</p>
+              <p lang="hi" className="font-sanskrit mx-auto block w-[min(82vw,360px)] py-0.5 text-2xl sm:text-3xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">{brideName}</p>
               <p className="font-serif italic text-xl text-[#c59b27]">एवं</p>
-              <p lang="hi" className="font-sanskrit mx-auto block w-[min(82vw,360px)] py-0.5 text-2xl sm:text-3xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">{groomName}</p>
+              <p lang="hi" className="font-sanskrit mx-auto block w-[min(82vw,360px)] py-0.5 text-2xl sm:text-3xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">{groomName}</p>
               <p className="text-xs sm:text-sm italic text-amber-900 pt-1">सुपुत्र</p>
               <p className="text-lg sm:text-2xl font-bold">
                 {weddingDetails.family.groomParents}
@@ -497,8 +497,8 @@ export default function App() {
 
         <Card3D className="relative z-10 w-full max-w-2xl mx-auto mb-8">
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-10 rounded-3xl border-2 border-[#d4af37]/50 shadow-[0_20px_50px_rgba(74,13,13,0.16)] relative">
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-3 block w-full text-xl sm:text-2xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">विवाह की शुभ तिथि</h2>
-            <p className="text-3xl sm:text-5xl md:text-6xl font-bold text-[#4a0d0d] tracking-wide">
+            <h2 lang="hi" className="font-sanskrit mx-auto mb-3 block w-full text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">विवाह की शुभ तिथि</h2>
+            <p className="text-3xl sm:text-5xl md:text-6xl font-bold text-[#4a0d0d] tracking-normal">
               {dateLabel}
             </p>
             <p className="text-xs sm:text-base text-[#4a0d0d] leading-relaxed mt-5">
@@ -524,7 +524,7 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-1 block w-full max-w-[460px] text-2xl sm:text-3xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">मांगलिक कार्यक्रम</h2>
+            <h2 lang="hi" className="font-sanskrit mx-auto mb-1 block w-full max-w-[460px] text-2xl sm:text-3xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">मांगलिक कार्यक्रम</h2>
             <p className="text-xs sm:text-base italic text-amber-900 mb-8 sm:mb-12">
               इन मंगलमय तिथियों पर आपका सपरिवार स्वागत है।
             </p>
@@ -582,7 +582,7 @@ export default function App() {
                           href={ev.mapLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#801b1b] text-white text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#5e1212] transition shadow-sm"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#801b1b] text-white text-[9px] sm:text-xs uppercase tracking-normal font-semibold hover:bg-[#5e1212] transition shadow-sm"
                         >
                           <MapPin size={11} />
                           <span>दिशा-निर्देश</span>
@@ -593,7 +593,7 @@ export default function App() {
                         <div className="relative w-full sm:w-auto">
                           <button
                             onClick={() => setOpenCalendarId(openCalendarId === ev.id ? null : ev.id)}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-normal font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
                           >
                             <Calendar size={11} />
                             <span>कैलेंडर</span>
@@ -648,14 +648,14 @@ export default function App() {
         aria-label="विवाह हैशटैग"
         className="py-10 sm:py-12 px-4 bg-[#fdf6e9] border-y border-[#d4af37]/30 text-center flex flex-col items-center"
       >
-        <h2 lang="hi" className="font-sanskrit mx-auto mb-2 block w-full max-w-[390px] text-xl sm:text-2xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">हमारा विवाह हैशटैग</h2>
+        <h2 lang="hi" className="font-sanskrit mx-auto mb-2 block w-full max-w-[390px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">हमारा विवाह हैशटैग</h2>
         <motion.button
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
           onClick={copyHashtag}
           className="group inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white border-2 border-[#d4af37] shadow-md cursor-pointer"
         >
-          <span className="text-lg sm:text-2xl font-bold tracking-wide text-[#4a0d0d]">
+          <span className="text-lg sm:text-2xl font-bold tracking-normal text-[#4a0d0d]">
             {displayHashtag}
           </span>
           {copied ? (
@@ -664,7 +664,7 @@ export default function App() {
             <Copy size={18} className="text-[#c59b27]" />
           )}
         </motion.button>
-        <p className="text-[10px] sm:text-xs uppercase tracking-widest text-amber-900 mt-2">
+        <p className="text-[10px] sm:text-xs uppercase tracking-normal text-amber-900 mt-2">
           {copied ? 'हैशटैग कॉपी हो गया!' : 'कॉपी करने के लिए स्पर्श करें और अपनी तस्वीरों के साथ साझा करें।'}
         </p>
       </section>
@@ -696,7 +696,7 @@ export default function App() {
 
         <Card3D className="relative z-10 w-full max-w-lg mx-auto my-4 md:my-0 md:w-[36%] md:max-w-[410px] md:mx-0">
           <div className="h-full bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border-2 border-[#d4af37]/50 shadow-xl">
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-2 block w-full max-w-[350px] text-xl sm:text-2xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">वैवाहिक स्थल</h2>
+            <h2 lang="hi" className="font-sanskrit mx-auto mb-2 block w-full max-w-[350px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">वैवाहिक स्थल</h2>
             <h3 className="text-xl sm:text-2xl font-bold text-[#4a0d0d]">{venueName}</h3>
             <p className="text-xs sm:text-sm text-[#4a0d0d] my-2 leading-relaxed">
               {venueAddress}
@@ -705,13 +705,13 @@ export default function App() {
               href={venueMapLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 rounded-full bg-[#801b1b] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#5e1212] transition shadow-md"
+              className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 rounded-full bg-[#801b1b] text-white text-xs uppercase tracking-normal font-semibold hover:bg-[#5e1212] transition shadow-md"
             >
               <MapPin size={14} />
               <span>स्थान का मार्ग देखें</span>
             </a>
             <div className="mt-4 border-t border-amber-900/15 pt-3 text-left">
-              <h3 lang="hi" className="font-sanskrit my-1 block w-full max-w-[250px] text-lg font-bold tracking-wide text-[#801b1b]">बारात प्रस्थान</h3>
+              <h3 lang="hi" className="font-sanskrit my-1 block w-full max-w-[250px] text-lg font-bold tracking-normal text-[#801b1b]">बारात प्रस्थान</h3>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.date} · {weddingDetails.baraat.time}</p>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.departure}</p>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.description}</p>
@@ -726,7 +726,7 @@ export default function App() {
 
         <Card3D className="relative z-10 w-full max-w-[540px] md:flex-1 md:max-w-[680px]">
           <div className="bg-white rounded-[28px] shadow-[0_18px_50px_rgba(107,45,20,0.12)] p-6 sm:p-9 text-left font-sans border border-[#f3cfc6]/40">
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-5 block w-full max-w-[470px] text-xl sm:text-2xl font-bold tracking-wide text-[#801b1b]">कृपया अपनी उपस्थिति की पुष्टि करें</h2>
+            <h2 lang="hi" className="font-sanskrit mx-auto mb-5 block w-full max-w-[470px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b]">कृपया अपनी उपस्थिति की पुष्टि करें</h2>
 
             <form onSubmit={handleRsvpSubmit} className="space-y-4">
               <div>
@@ -890,7 +890,7 @@ export default function App() {
               <img src={`${BASE_URL}/decorations/ornament-burst-mobile.webp`} draggable="false" className="w-16 sm:w-24 opacity-80 scale-x-[-1]" alt="" />
             </div>
 
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-1 block w-full max-w-[480px] text-xl sm:text-2xl font-bold tracking-wide text-[#801b1b]">विवाह दिवस तक की उलटी गिनती</h2>
+            <h2 lang="hi" className="font-sanskrit mx-auto mb-1 block w-full max-w-[480px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b]">विवाह दिवस तक की उलटी गिनती</h2>
             <p className="text-xs sm:text-sm text-[#4a0d0d] max-w-md mb-4">
               इस मंगलमय अवसर पर आपका स्वागत करने के लिए दोनों परिवार उत्सुक हैं।
             </p>
@@ -910,7 +910,7 @@ export default function App() {
                   className="bg-[#fffdf9] border-2 border-[#d4af37] rounded-2xl p-2 sm:p-3.5 shadow-inner flex flex-col items-center preserve-3d"
                 >
                   <span className="text-xl sm:text-3xl font-bold text-[#801b1b]">{item.value}</span>
-                  <span className="text-[9px] sm:text-xs uppercase tracking-widest text-amber-900 mt-0.5">
+                  <span className="text-[9px] sm:text-xs uppercase tracking-normal text-amber-900 mt-0.5">
                     {item.label}
                   </span>
                 </motion.div>
