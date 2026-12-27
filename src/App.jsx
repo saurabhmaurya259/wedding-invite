@@ -927,15 +927,15 @@ export default function App() {
         </Card3D>
 
         {/* Footer */}
-        <footer className="relative z-10 mt-8 bg-white/85 backdrop-blur-sm px-6 py-3 rounded-full border border-[#d4af37]/40 flex items-center gap-4 text-xs text-[#4a0d0d] shadow-sm">
+        <footer lang="en" className="relative z-10 mt-8 bg-white/85 backdrop-blur-sm px-6 py-3 rounded-full border border-[#d4af37]/40 flex items-center gap-4 text-xs text-[#4a0d0d] shadow-sm">
           <p>
             <a href="https://axiomforgeco.org/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-              निर्माण: सौरभ मौर्य · AxiomForgeCo
+              Created by Saurabh Maurya · AxiomForgeCo
             </a>
           </p>
           <div className="flex items-center gap-2 border-l border-amber-900/20 pl-3">
             <a
-              aria-label="सौरभ का इंस्टाग्राम"
+              aria-label="Saurabh Maurya on Instagram"
               href="https://www.instagram.com/m.saurabh__/"
               target="_blank"
               rel="noopener noreferrer"
