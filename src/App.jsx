@@ -110,170 +110,13 @@ function ParticleCanvas() {
 }
 
 // ============================================================================
-// 3. FEATURE 2: GOLD CONFETTI & MARIGOLD PETAL BURST ON DATE SCRATCH
-// ============================================================================
-function ConfettiBurst({ active }) {
-  if (!active) return null;
-  const particles = Array.from({ length: 45 });
-  return (
-    <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden flex items-center justify-center">
-      {particles.map((_, i) => {
-        // Random values are intentional here: each confetti burst should scatter differently.
-        // eslint-disable-next-line react-hooks/purity
-        const angle = Math.random() * Math.PI * 2;
-        // eslint-disable-next-line react-hooks/purity
-        const distance = Math.random() * 180 + 50;
-        const color = ['#d4af37', '#ff6b6b', '#ffdf73', '#e65c00', '#fff'][i % 5];
-        return (
-          <motion.div
-            key={i}
-            initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
-            animate={{
-              x: Math.cos(angle) * distance,
-              y: Math.sin(angle) * distance - 40,
-              scale: [0, 1.2, 0.8],
-              opacity: [1, 1, 0],
-              // eslint-disable-next-line react-hooks/purity
-              rotate: Math.random() * 360,
-            }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            style={{ backgroundColor: color }}
-            className="absolute w-3 h-3 rounded-full"
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-// ============================================================================
-// 4. LARGER, EASY-TO-SCRATCH 3D HEART COMPONENT
-// ============================================================================
-function ScratchHeart({ label, value, onReveal }) {
-  const canvasRef = useRef(null);
-  const [isScratching, setIsScratching] = useState(false);
-  const [isRevealed, setIsRevealed] = useState(false);
-  const scratchCountRef = useRef(0);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width;
-    const h = canvas.height;
-
-    ctx.clearRect(0, 0, w, h);
-    ctx.save();
-
-    ctx.beginPath();
-    ctx.moveTo(w / 2, h * 0.26);
-    ctx.bezierCurveTo(w / 2, h * 0.18, w * 0.38, h * 0.06, w * 0.22, h * 0.06);
-    ctx.bezierCurveTo(w * 0.02, h * 0.06, w * 0.02, h * 0.38, w * 0.02, h * 0.38);
-    ctx.bezierCurveTo(w * 0.02, h * 0.58, w * 0.24, h * 0.77, w / 2, h * 0.94);
-    ctx.bezierCurveTo(w * 0.76, h * 0.77, w * 0.98, h * 0.58, w * 0.98, h * 0.38);
-    ctx.bezierCurveTo(w * 0.98, h * 0.38, w * 0.98, h * 0.06, w * 0.78, h * 0.06);
-    ctx.bezierCurveTo(w * 0.62, h * 0.06, w / 2, h * 0.18, w / 2, h * 0.26);
-    ctx.closePath();
-    ctx.clip();
-
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#c59b27');
-    grad.addColorStop(0.5, '#fff1be');
-    grad.addColorStop(1, '#9b7012');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = '#5a1807';
-    ctx.font = 'bold 13px "Playfair Display", serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('SCRATCH', w / 2, h * 0.42);
-    ctx.font = 'bold 11px "Playfair Display", serif';
-    ctx.fillText(label.toUpperCase(), w / 2, h * 0.56);
-
-    ctx.restore();
-  }, [label]);
-
-  const triggerReveal = () => {
-    if (!isRevealed) {
-      setIsRevealed(true);
-      if (onReveal) onReveal();
-    }
-  };
-
-  const scratch = (e) => {
-    if (!isScratching || isRevealed) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const rect = canvas.getBoundingClientRect();
-
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-
-    const x = (clientX - rect.left) * scaleX;
-    const y = (clientY - rect.top) * scaleY;
-
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(x, y, 38, 0, Math.PI * 2);
-    ctx.fill();
-
-    scratchCountRef.current += 1;
-    if (scratchCountRef.current > 10) {
-      triggerReveal();
-    }
-  };
-
-  return (
-    <motion.div
-      whileHover={{ scale: 1.07 }}
-      className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 flex flex-col items-center justify-center select-none drop-shadow-[0_12px_20px_rgba(90,24,7,0.22)]"
-    >
-      <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full">
-        <path
-          d="M60 31.2 C60 21.6, 45.6 7.2, 26.4 7.2 C2.4 7.2, 2.4 45.6, 2.4 45.6 C2.4 69.6, 28.8 92.4, 60 112.8 C91.2 92.4, 117.6 69.6, 117.6 45.6 C117.6 45.6, 117.6 7.2, 93.6 7.2 C74.4 7.2, 60 21.6, 60 31.2 Z"
-          fill="#fffdf9"
-          stroke="#d4af37"
-          strokeWidth="3.5"
-        />
-      </svg>
-
-      <div className="relative z-0 flex flex-col items-center justify-center -mt-2">
-        <span className="text-[10px] sm:text-xs uppercase tracking-widest text-amber-800 font-bold">{label}</span>
-        <span className="text-2xl sm:text-4xl font-bold text-[#5a1807] leading-tight mt-0.5">{value}</span>
-      </div>
-
-      <canvas
-        ref={canvasRef}
-        width={160}
-        height={160}
-        onClick={triggerReveal}
-        className={`absolute inset-0 w-full h-full cursor-pointer z-10 touch-none transition-opacity duration-500 ${
-          isRevealed ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
-        onMouseDown={() => setIsScratching(true)}
-        onMouseUp={() => setIsScratching(false)}
-        onMouseLeave={() => setIsScratching(false)}
-        onMouseMove={scratch}
-        onTouchStart={(e) => {
-          setIsScratching(true);
-          scratch(e);
-        }}
-        onTouchEnd={() => setIsScratching(false)}
-        onTouchMove={scratch}
-      />
-    </motion.div>
-  );
-}
-
-// ============================================================================
+// 3. Main invitation rendering follows.
+// ==========================================================================
 // 5. MAIN APPLICATION
 // ============================================================================
 export default function App() {
   const { brideName, groomName, dateLabel, hashtag } = weddingDetails.couple;
-  const { day: weddingDay, month: weddingMonth, year: weddingYear, countdownTarget } = weddingDetails.date;
+  const { countdownTarget } = weddingDetails.date;
   const { name: venueName, address: venueAddress, mapLink: venueMapLink } = weddingDetails.venue;
   const displayHashtag = hashtag.startsWith('#') ? hashtag : `#${hashtag}`;
   // Feature 1: Royal Curtain Gate State (defaults to false so guest sees gate first)
@@ -281,9 +124,8 @@ export default function App() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [openCalendarId, setOpenकैलेंडरId] = useState(null);
+  const [openCalendarId, setOpenCalendarId] = useState(null);
   const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
-  const [showConfetti, setShowConfetti] = useState(false);
 
   // RSVP State
   const [rsvpName, setRsvpName] = useState('');
@@ -342,10 +184,7 @@ export default function App() {
     }
   };
 
-  const triggerConfetti = () => {
-    setShowConfetti(true);
-    setTimeout(() => setShowConfetti(false), 3000);
-  };
+
 
   const toggleEventPill = (eventName) => {
     setAttendingEvents((prev) =>
@@ -658,23 +497,11 @@ export default function App() {
 
         <Card3D className="relative z-10 w-full max-w-2xl mx-auto mb-8">
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-10 rounded-3xl border-2 border-[#d4af37]/50 shadow-[0_20px_50px_rgba(74,13,13,0.16)] relative">
-            <ConfettiBurst active={showConfetti} />
-            <p className="font-script text-4xl sm:text-6xl text-[#801b1b] mb-1">एक यादगार तिथि</p>
-            <p className="text-[11px] sm:text-xs uppercase tracking-widest text-amber-800 mb-5">
-              विवाह की तिथि जानने के लिए प्रत्येक हृदय को खुरचें या स्पर्श करें
+            <p className="font-script text-4xl sm:text-6xl text-[#801b1b] mb-3">विवाह की शुभ तिथि</p>
+            <p className="text-3xl sm:text-5xl md:text-6xl font-bold text-[#4a0d0d] tracking-wide">
+              {dateLabel}
             </p>
-
-            <div
-              aria-label="विवाह की तिथि जानने के लिए प्रत्येक हृदय को खुरचें"
-              role="group"
-              className="flex flex-row items-center justify-center gap-3 sm:gap-8 my-4"
-            >
-              <ScratchHeart label="दिन" value={weddingDay} onReveal={triggerConfetti} />
-              <ScratchHeart label="माह" value={weddingMonth} onReveal={triggerConfetti} />
-              <ScratchHeart label="वर्ष" value={weddingYear} onReveal={triggerConfetti} />
-            </div>
-
-            <p className="text-xs sm:text-base text-[#4a0d0d] leading-relaxed mt-4">
+            <p className="text-xs sm:text-base text-[#4a0d0d] leading-relaxed mt-5">
               इस शुभ तिथि को अपने कैलेंडर में अंकित कर लें। आपके आगमन से हमारा उत्सव और भी मंगलमय होगा।
             </p>
           </div>
@@ -796,7 +623,7 @@ export default function App() {
                       {ev.gcal && ev.outlook && ev.icsStart && ev.icsEnd && (
                         <div className="relative w-full sm:w-auto">
                           <button
-                            onClick={() => setOpenकैलेंडरId(openCalendarId === ev.id ? null : ev.id)}
+                            onClick={() => setOpenCalendarId === ev.id ? null : ev.id)}
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
                           >
                             <Calendar size={11} />
