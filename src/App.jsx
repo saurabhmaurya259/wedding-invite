@@ -623,7 +623,7 @@ export default function App() {
                       {ev.gcal && ev.outlook && ev.icsStart && ev.icsEnd && (
                         <div className="relative w-full sm:w-auto">
                           <button
-                            onClick={() => setOpenCalendarId === ev.id ? null : ev.id)}
+                            onClick={() => setOpenCalendarId(openCalendarId === ev.id ? null : ev.id)}
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
                           >
                             <Calendar size={11} />
