@@ -554,12 +554,11 @@ export default function App() {
                         <h3 className="my-0.5 w-full leading-none">
                           <span lang="hi" className="font-sanskrit mx-auto block w-full text-[10px] sm:text-sm md:text-base font-bold leading-snug text-[#801b1b]">{ev.title}</span>
                         </h3>
-                        {ev.time && <span className="hidden sm:block sm:text-xs font-bold text-[#4a0d0d]">{ev.time}</span>}
                       </div>
                     </div>
 
                     {ev.time && (
-                      <p lang="hi" className="sm:hidden text-[11px] leading-relaxed font-bold text-[#4a0d0d] text-center">
+                      <p lang="hi" className="text-[11px] sm:text-sm leading-relaxed font-bold text-[#4a0d0d] text-center">
                         {ev.time}
                       </p>
                     )}
@@ -720,9 +719,7 @@ export default function App() {
             <div className="mt-4 border-t border-amber-900/15 pt-3 text-left">
               <h3 lang="hi" className="font-sanskrit my-1 block w-full max-w-[250px] text-lg font-bold tracking-normal text-[#801b1b]">बारात प्रस्थान</h3>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.date} · {weddingDetails.baraat.time}</p>
-              <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.departure}</p>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.description}</p>
-              <p className="text-xs text-[#4a0d0d] mt-1">गंतव्य: {weddingDetails.baraat.destination}</p>
               <p className="text-xs font-semibold text-[#4a0d0d] mt-2">स्वागताकांक्षी</p>
               {weddingDetails.welcome.hosts.map((host) => <p key={host} className="text-xs text-[#4a0d0d]">{host}</p>)}
               <p className="text-xs font-semibold text-[#4a0d0d] mt-2">दर्शनाभिलाषी</p>
@@ -897,7 +894,7 @@ export default function App() {
               <img src={`${BASE_URL}/decorations/ornament-burst-mobile.webp`} draggable="false" className="w-16 sm:w-24 opacity-80 scale-x-[-1]" alt="" />
             </div>
 
-            <h2 lang="hi" className="font-sanskrit mx-auto mb-1 block w-full max-w-[480px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b]">विवाह दिवस तक की उलटी गिनती</h2>
+            <h2 lang="hi" className="font-sanskrit mx-auto mb-1 block w-full max-w-[480px] text-xl sm:text-2xl font-bold tracking-normal text-[#801b1b]">शुभ विवाह तक की उलटी गिनती</h2>
             <p className="text-xs sm:text-sm text-[#4a0d0d] max-w-md mb-4">
               इस मंगलमय अवसर पर आपका स्वागत करने के लिए दोनों परिवार उत्सुक हैं।
             </p>
