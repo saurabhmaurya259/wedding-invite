@@ -704,7 +704,7 @@ export default function App() {
             <source media="(min-width: 1024px)" srcSet="/wedding-art/mandap-stage-desktop.webp" />
             <img
               src="/wedding-art/mandap-stage.webp"
-              alt="A flower-covered wedding mandap with red velvet drapes and a ceremonial sofa"
+              alt="लाल मखमली पर्दों और पुष्प-सज्जा से सजा विवाह मंडप"
               loading="lazy"
               className="block h-auto w-full object-cover"
             />
