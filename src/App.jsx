@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { MapPin, Calendar, Copy, Check, Phone, MessageCircle, Bell } from 'lucide-react';
+import { MapPin, पंचांग, Copy, Check, Phone, MessageCircle, Bell } from 'lucide-react';
 import { weddingDetails } from './data/weddingDetails';
 
 const BASE_URL = weddingDetails.assets.baseUrl;
@@ -281,7 +281,7 @@ export default function App() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [openCalendarId, setOpenCalendarId] = useState(null);
+  const [openपंचांगId, setOpenपंचांगId] = useState(null);
   const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
   const [showConfetti, setShowConfetti] = useState(false);
 
@@ -463,7 +463,7 @@ export default function App() {
             className="relative z-10 flex flex-col items-center max-w-md mx-auto"
           >
             <span className="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold mb-3">
-              You Are Cordially Invited To The Wedding Of
+              आप सपरिवार सादर आमंत्रित हैं
             </span>
 
             <h2 className="font-script text-6xl sm:text-7xl md:text-8xl text-[#fffdf9] drop-shadow-md my-2">
@@ -475,7 +475,7 @@ export default function App() {
             </h2>
 
             <p className="text-xs sm:text-sm text-amber-100/80 italic font-serif mt-4 mb-8">
-              Tap below to enter our wedding celebration &amp; turn on auspicious music
+              निमंत्रण खोलने और मंगलमय संगीत सुनने के लिए नीचे स्पर्श करें
             </p>
 
             <motion.button
@@ -484,7 +484,7 @@ export default function App() {
               onClick={handleOpenInvitation}
               className="px-8 py-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59b27] text-[#4a0d0d] font-bold text-sm sm:text-base uppercase tracking-widest shadow-[0_10px_30px_rgba(212,175,55,0.4)] cursor-pointer"
             >
-              Open Invitation ✨
+              निमंत्रण खोलें ✨
             </motion.button>
           </motion.div>
         </motion.div>
@@ -494,7 +494,7 @@ export default function App() {
       {/* Floating Bottom-Right Equalizer Button */}
       <button
         onClick={toggleAudio}
-        aria-label="Toggle wedding music"
+        aria-label="विवाह संगीत चालू या बंद करें"
         className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#6b2d14] hover:bg-[#52210e] text-white shadow-2xl flex items-center justify-center gap-[3px] cursor-pointer transition-transform active:scale-95"
       >
         {[0, 0.2, 0.4, 0.15].map((delay, idx) => (
@@ -513,7 +513,7 @@ export default function App() {
       {/* SECTION 1: CINEMATIC TEMPLE GARDEN HERO                    */}
       {/* ========================================================= */}
       <section
-        aria-label="Wedding invitation opening"
+        aria-label="विवाह निमंत्रण"
         className="relative isolate h-[100svh] min-h-[680px] max-h-[1040px] w-full overflow-hidden flex items-start justify-center bg-[#f6e5ca]"
       >
         <motion.picture
@@ -526,7 +526,7 @@ export default function App() {
           <source media="(min-width: 1024px)" srcSet="/wedding-art/hero-temple-desktop.webp" />
           <img
             src="/wedding-art/hero-temple.webp"
-            alt="A bride and groom walking towards an ornate temple through a flower-filled garden"
+            alt="फूलों से सजे उपवन में मंदिर की ओर बढ़ते वर-वधू"
             fetchPriority="high"
             className="h-full w-full object-cover object-center"
           />
@@ -544,7 +544,7 @@ export default function App() {
           className="absolute top-[12%] sm:top-[13%] md:top-[6%] z-20 w-full px-4 text-center select-none pointer-events-none"
         >
           <p className="mb-2 text-[9px] sm:text-xs uppercase tracking-[0.28em] font-semibold text-[#8b4b22] drop-shadow-sm">
-            Together with their families
+            अपने परिवारों के साथ
           </p>
           <h1 className="flex flex-col items-center font-script text-[#6d171d] drop-shadow-[0_2px_10px_rgba(255,247,230,0.85)] leading-[0.88]">
             <span className="text-6xl sm:text-7xl md:text-6xl lg:text-7xl">{brideName}</span>
@@ -559,8 +559,8 @@ export default function App() {
         <button
           type="button"
           onClick={playBellChime}
-          aria-label="Ring a temple bell"
-          title="Ring a temple bell"
+          aria-label="मंदिर की घंटी बजाएँ"
+          title="मंदिर की घंटी बजाएँ"
           className="absolute right-4 top-4 z-30 grid h-10 w-10 place-items-center rounded-full border border-[#d7ae62]/70 bg-[#fff8e8]/80 text-[#8b4b22] shadow-lg backdrop-blur-sm transition hover:scale-105"
         >
           <Bell size={18} />
@@ -573,7 +573,7 @@ export default function App() {
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           className="absolute bottom-5 z-30 rounded-full border border-[#b9853d]/50 bg-[#fff7e8]/70 px-4 py-2 text-[9px] uppercase tracking-[0.22em] text-[#7d452a] backdrop-blur-sm"
         >
-          Scroll to explore
+          आगे देखने के लिए नीचे जाएँ
         </motion.div>
       </section>
 
@@ -581,7 +581,7 @@ export default function App() {
       {/* SECTION 2: 3D INVITATION DETAILS CARD                     */}
       {/* ========================================================= */}
       <section
-        aria-label="Invitation details"
+        aria-label="निमंत्रण का विवरण"
         className="relative w-full py-14 sm:py-20 px-4 flex flex-col items-center justify-center text-center overflow-hidden"
       >
         <div className="absolute inset-0 pointer-events-none bg-[#f8e8d0]">
@@ -598,7 +598,7 @@ export default function App() {
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-10 rounded-3xl border-2 border-[#d4af37]/50 shadow-[0_20px_50px_rgba(74,13,13,0.18)] flex flex-col items-center preserve-3d">
             <picture className="mb-4 animate-float-3d">
               <source media="(min-width:1024px)" srcSet={`${BASE_URL}/decorations/ganpati-icon-desktop.webp`} />
-              <img src={`${BASE_URL}/decorations/ganpati-icon-mobile.webp`} draggable="false" className="w-20 sm:w-26 mx-auto drop-shadow-lg" alt="Ganpati" />
+              <img src={`${BASE_URL}/decorations/ganpati-icon-mobile.webp`} draggable="false" className="w-20 sm:w-26 mx-auto drop-shadow-lg" alt="श्री गणेश" />
             </picture>
 
             <p lang="sa" className="font-sanskrit text-sm sm:text-lg text-[#801b1b] font-semibold leading-relaxed mb-5">
@@ -611,12 +611,15 @@ export default function App() {
                 {weddingDetails.family.brideParents}
               </p>
               <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto py-1">
-                With joy and the blessings of our elders, we invite you to the wedding of our dear daughter
+                {weddingDetails.invitation.blessing}
+              </p>
+              <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto pb-2">
+                {weddingDetails.invitation.familyBlessing}
               </p>
               <p className="font-script text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{brideName}</p>
-              <p className="font-serif italic text-xl text-[#c59b27]">and</p>
+              <p className="font-serif italic text-xl text-[#c59b27]">एवं</p>
               <p className="font-script text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{groomName}</p>
-              <p className="text-xs sm:text-sm italic text-amber-900 pt-1">Beloved son of</p>
+              <p className="text-xs sm:text-sm italic text-amber-900 pt-1">सुपुत्र</p>
               <p className="text-lg sm:text-2xl font-bold">
                 {weddingDetails.family.groomParents}
               </p>
@@ -629,7 +632,7 @@ export default function App() {
       {/* SECTION 3: MEET THE COUPLE & CONFETTI SCRATCH HEARTS      */}
       {/* ========================================================= */}
       <section
-        aria-label="Meet the couple"
+        aria-label="वर-वधू का परिचय"
         className="relative w-full py-14 sm:py-20 px-4 flex flex-col items-center justify-center text-center overflow-hidden"
       >
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#fff8e9_0%,#f8e9d2_55%,#f4e0c2_100%)]" />
@@ -650,9 +653,9 @@ export default function App() {
         <Card3D className="relative z-10 w-full max-w-2xl mx-auto mb-8">
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-10 rounded-3xl border-2 border-[#d4af37]/50 shadow-[0_20px_50px_rgba(74,13,13,0.16)] relative">
             <ConfettiBurst active={showConfetti} />
-            <p className="font-script text-4xl sm:text-6xl text-[#801b1b] mb-1">A Date To Remember</p>
+            <p className="font-script text-4xl sm:text-6xl text-[#801b1b] mb-1">एक यादगार तिथि</p>
             <p className="text-[11px] sm:text-xs uppercase tracking-widest text-amber-800 mb-5">
-              Scratch or tap each heart to reveal our wedding date
+              विवाह की तिथि जानने के लिए प्रत्येक हृदय को खुरचें या स्पर्श करें
             </p>
 
             <div
@@ -660,13 +663,13 @@ export default function App() {
               role="group"
               className="flex flex-row items-center justify-center gap-3 sm:gap-8 my-4"
             >
-              <ScratchHeart label="Day" value={weddingDay} onReveal={triggerConfetti} />
-              <ScratchHeart label="Month" value={weddingMonth} onReveal={triggerConfetti} />
-              <ScratchHeart label="Year" value={weddingYear} onReveal={triggerConfetti} />
+              <ScratchHeart label="दिन" value={weddingDay} onReveal={triggerConfetti} />
+              <ScratchHeart label="माह" value={weddingMonth} onReveal={triggerConfetti} />
+              <ScratchHeart label="वर्ष" value={weddingYear} onReveal={triggerConfetti} />
             </div>
 
             <p className="text-xs sm:text-base text-[#4a0d0d] leading-relaxed mt-4">
-              Mark your calendars — our forever begins on this joyous day, and we would be honoured to have you by our side.
+              इस शुभ तिथि को अपने कैलेंडर में अंकित कर लें। आपके आगमन से हमारा उत्सव और भी मंगलमय होगा।
             </p>
           </div>
         </Card3D>
@@ -675,11 +678,11 @@ export default function App() {
         <Card3D className="relative z-10 w-full max-w-xl mx-auto lg:w-[36%] lg:max-w-[420px] lg:mx-0">
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-[#d4af37]/50 shadow-xl">
             <h2 className="mb-2 leading-tight">
-              <span className="text-base sm:text-xl italic block text-amber-900">Meet the</span>
-              <span className="font-script text-4xl sm:text-6xl text-[#801b1b]">Bride &amp; Groom</span>
+              <span className="text-base sm:text-xl italic block text-amber-900">मिलिए</span>
+              <span className="font-script text-4xl sm:text-6xl text-[#801b1b]">वर एवं वधू</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#4a0d0d] leading-relaxed">
-              With our hearts full and smiles wide, come celebrate our love, share our joy, and help make this day a beautiful memory we will cherish forever!
+              आइए, हमारे नए जीवन की शुरुआत के इस पावन अवसर पर शामिल होकर अपनी शुभकामनाओं से इसे यादगार बनाइए।
             </p>
           </div>
         </Card3D>
@@ -708,7 +711,7 @@ export default function App() {
       {/* ========================================================= */}
       {/* SECTION 4: ALL 3 CELEBRATIONS IN A SINGLE HORIZONTAL ROW  */}
       {/* ========================================================= */}
-      <section aria-label="Wedding timeline" className="relative w-full py-14 sm:py-20 px-2 sm:px-6 overflow-hidden">
+      <section aria-label="मांगलिक कार्यक्रम" className="relative w-full py-14 sm:py-20 px-2 sm:px-6 overflow-hidden">
         <picture className="absolute inset-0 w-full h-full pointer-events-none">
           <source media="(min-width:1024px)" srcSet={`${BASE_URL}/backgrounds/timeline-paper-mobile.webp`} />
           <img src={`${BASE_URL}/backgrounds/timeline-paper-mobile.webp`} draggable="false" className="w-full h-full object-cover opacity-95" alt="" />
@@ -720,9 +723,9 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-script text-5xl sm:text-6xl text-[#801b1b] mb-1">Our Celebrations</h2>
+            <h2 className="font-script text-5xl sm:text-6xl text-[#801b1b] mb-1">मांगलिक कार्यक्रम</h2>
             <p className="text-xs sm:text-base italic text-amber-900 mb-8 sm:mb-12">
-              Save these dates, we would love to celebrate with you
+              इन मंगलमय तिथियों पर आपका सपरिवार स्वागत है।
             </p>
           </motion.div>
 
@@ -745,10 +748,15 @@ export default function App() {
                         <h3 className="font-script text-xl sm:text-4xl md:text-5xl text-[#801b1b] my-0.5 leading-none">
                           {ev.title}
                         </h3>
-                        <span className="text-[8px] sm:text-xs font-bold text-[#4a0d0d]">{ev.time}</span>
+                        {ev.time && <span className="text-[8px] sm:text-xs font-bold text-[#4a0d0d]">{ev.time}</span>}
                       </div>
                     </div>
 
+                    {ev.description && (
+                      <p className="text-[9px] sm:text-xs text-[#4a0d0d] leading-relaxed px-1 my-2">
+                        {ev.description}
+                      </p>
+                    )}
                     <img
                       src={`${BASE_URL}/events/timeline-lotus-motif.webp`}
                       draggable="false"
@@ -756,37 +764,37 @@ export default function App() {
                       alt=""
                     />
 
-                    <div className="flex flex-col items-center space-y-1 my-1">
-                      <span className="text-xs sm:text-lg md:text-xl font-bold text-[#801b1b] leading-tight">
-                        {ev.venue}
-                      </span>
-                      <span className="text-[9px] sm:text-xs text-[#4a0d0d] leading-snug line-clamp-3 sm:line-clamp-none">
-                        {ev.address}
-                      </span>
-                    </div>
+                    {(ev.venue || ev.address) && (
+                      <div className="flex flex-col items-center space-y-1 my-1">
+                        {ev.venue && <span className="text-xs sm:text-lg md:text-xl font-bold text-[#801b1b] leading-tight">{ev.venue}</span>}
+                        {ev.address && <span className="text-[9px] sm:text-xs text-[#4a0d0d] leading-snug line-clamp-3 sm:line-clamp-none">{ev.address}</span>}
+                      </div>
+                    )}
 
                     <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-2 sm:pt-4 w-full">
-                      <a
-                        href={ev.mapLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#801b1b] text-white text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#5e1212] transition shadow-sm"
-                      >
-                        <MapPin size={11} />
-                        <span>Directions</span>
-                      </a>
+                      {ev.mapLink && (
+                        <a
+                          href={ev.mapLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#801b1b] text-white text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#5e1212] transition shadow-sm"
+                        >
+                          <MapPin size={11} />
+                          <span>दिशा-निर्देश</span>
+                        </a>
+                      )}
 
                       {ev.gcal && ev.outlook && ev.icsStart && ev.icsEnd && (
                         <div className="relative w-full sm:w-auto">
                           <button
-                            onClick={() => setOpenCalendarId(openCalendarId === ev.id ? null : ev.id)}
+                            onClick={() => setOpenपंचांगId(openपंचांगId === ev.id ? null : ev.id)}
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
                           >
-                            <Calendar size={11} />
-                            <span>Calendar</span>
+                            <पंचांग size={11} />
+                            <span>पंचांग</span>
                           </button>
   
-                          {openCalendarId === ev.id && (
+                          {openपंचांगId === ev.id && (
                             <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 w-36 sm:w-44 bg-white rounded-xl shadow-2xl border border-[#d4af37]/50 py-1.5 z-40 text-left text-[10px] sm:text-xs font-semibold">
                               <a
                                 href={ev.gcal}
@@ -794,7 +802,7 @@ export default function App() {
                                 rel="noopener noreferrer"
                                 className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
                               >
-                                Google Calendar
+                                Google पंचांग
                               </a>
                               <a
                                 href={ev.outlook}
@@ -802,13 +810,13 @@ export default function App() {
                                 rel="noopener noreferrer"
                                 className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
                               >
-                                Outlook Calendar
+                                Outlook पंचांग
                               </a>
                               <button
                                 onClick={() => downloadIcs(ev)}
                                 className="w-full text-left block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d] cursor-pointer"
                               >
-                                Apple / iCal
+                                ऐप्पल / आईकैल
                               </button>
                             </div>
                           )}
@@ -832,10 +840,10 @@ export default function App() {
       {/* SECTION 6: WEDDING HASHTAG                                */}
       {/* ========================================================= */}
       <section
-        aria-label="Wedding hashtag"
+        aria-label="विवाह हैशटैग"
         className="py-10 sm:py-12 px-4 bg-[#fdf6e9] border-y border-[#d4af37]/30 text-center flex flex-col items-center"
       >
-        <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-2">Our Hashtag</h2>
+        <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-2">हमारा विवाह हैशटैग</h2>
         <motion.button
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
@@ -852,7 +860,7 @@ export default function App() {
           )}
         </motion.button>
         <p className="text-[10px] sm:text-xs uppercase tracking-widest text-amber-900 mt-2">
-          {copied ? 'Copied to clipboard!' : 'Tap to copy & use it in all your posts!'}
+          {copied ? 'हैशटैग कॉपी हो गया!' : 'कॉपी करने के लिए स्पर्श करें और अपनी तस्वीरों के साथ साझा करें।'}
         </p>
       </section>
 
@@ -860,7 +868,7 @@ export default function App() {
       {/* SECTION 5: RSVP / ENQUIRY SECTION                         */}
       {/* ========================================================= */}
       <section
-        aria-label="Venue and RSVP"
+        aria-label="वैवाहिक स्थल एवं अतिथि पुष्टि"
         className="relative w-full py-14 sm:py-20 px-4 bg-[#fdf1e2] overflow-hidden flex flex-col items-center justify-center gap-3 sm:gap-5 md:flex-row md:items-stretch md:gap-6 md:px-8"
       >
         {[
@@ -884,12 +892,9 @@ export default function App() {
         <Card3D className="relative z-10 w-full max-w-lg mx-auto my-4 md:my-0 md:w-[36%] md:max-w-[410px] md:mx-0">
           <div className="h-full bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border-2 border-[#d4af37]/50 shadow-xl">
             <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-2">
-              We look forward to welcoming you
+              वैवाहिक स्थल
             </h2>
             <h3 className="text-xl sm:text-2xl font-bold text-[#4a0d0d]">{venueName}</h3>
-            <p className="text-xs uppercase tracking-widest text-amber-800 font-semibold my-1">
-              {weddingDetails.events.map((event) => event.title).join(' & ')}
-            </p>
             <p className="text-xs sm:text-sm text-[#4a0d0d] my-2 leading-relaxed">
               {venueAddress}
             </p>
@@ -900,21 +905,31 @@ export default function App() {
               className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 rounded-full bg-[#801b1b] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#5e1212] transition shadow-md"
             >
               <MapPin size={14} />
-              <span>Get Directions</span>
+              <span>स्थान का मार्ग देखें</span>
             </a>
+            <div className="mt-4 border-t border-amber-900/15 pt-3 text-left">
+              <p className="text-sm font-bold text-[#801b1b]">बारात प्रस्थान</p>
+              <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.date} · {weddingDetails.baraat.time}</p>
+              <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.departure}</p>
+              <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.description}</p>
+              <p className="text-xs font-semibold text-[#4a0d0d] mt-2">स्वागताकांक्षी</p>
+              {weddingDetails.welcome.hosts.map((host) => <p key={host} className="text-xs text-[#4a0d0d]">{host}</p>)}
+              <p className="text-xs font-semibold text-[#4a0d0d] mt-2">दर्शनाभिलाषी</p>
+              {weddingDetails.welcome.viewers.map((person) => <p key={person} className="text-xs text-[#4a0d0d]">{person}</p>)}
+            </div>
           </div>
         </Card3D>
 
         <Card3D className="relative z-10 w-full max-w-[540px] md:flex-1 md:max-w-[680px]">
           <div className="bg-white rounded-[28px] shadow-[0_18px_50px_rgba(107,45,20,0.12)] p-6 sm:p-9 text-left font-sans border border-[#f3cfc6]/40">
             <h2 className="text-xl sm:text-[26px] font-bold text-[#4a1515] text-center mb-5 font-serif">
-              Kindly let us know you are coming
+              कृपया अपनी उपस्थिति की पुष्टि करें
             </h2>
 
             <form onSubmit={handleRsvpSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs sm:text-sm font-semibold text-[#4a1515] mb-1">
-                  Your Name <span className="text-red-600">*</span>
+                  आपका नाम <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
@@ -927,7 +942,7 @@ export default function App() {
 
               <div>
                 <label className="block text-xs sm:text-sm font-semibold text-[#4a1515] mb-1">
-                  Phone Number <span className="text-red-600">*</span>
+                  मोबाइल नंबर <span className="text-red-600">*</span>
                 </label>
                 <div className="flex flex-row gap-2">
                   <select
@@ -952,7 +967,7 @@ export default function App() {
 
               <div>
                 <label className="block text-xs sm:text-sm font-semibold text-[#4a1515] mb-1.5">
-                  Which events will you be attending?
+                  आप किन मांगलिक कार्यक्रमों में सम्मिलित होंगे?
                 </label>
                 <div className="flex flex-row flex-wrap gap-2">
                   {weddingDetails.events.map(({ title: evName }) => {
@@ -977,7 +992,7 @@ export default function App() {
 
               <div>
                 <label className="block text-xs sm:text-sm font-semibold text-[#4a1515] mb-1.5">
-                  Team Bride or Team Groom?
+                  आप किस पक्ष से हैं?
                 </label>
                 <div className="flex flex-row flex-wrap gap-2">
                   {weddingDetails.rsvp.teamOptions.map((team) => {
@@ -1002,11 +1017,11 @@ export default function App() {
 
               <div>
                 <label className="block text-xs sm:text-sm font-semibold text-[#4a1515] mb-1">
-                  A Little Note For Us
+                  अपना शुभकामना संदेश लिखें
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="Share a wish, a memory, or just say hi!"
+                  placeholder="अपनी शुभकामना, कोई प्यारी याद या स्नेहिल संदेश लिखें..."
                   value={rsvpNote}
                   onChange={(e) => setRsvpNote(e.target.value)}
                   className="w-full p-3.5 rounded-2xl border border-stone-300 focus:border-[#8b3103] focus:outline-none text-sm text-stone-800 placeholder:text-stone-400 resize-y"
@@ -1017,7 +1032,7 @@ export default function App() {
                 type="submit"
                 className="w-full py-3 rounded-full bg-[#8b3103] hover:bg-[#6e2602] text-white font-semibold text-sm sm:text-base shadow-md transition cursor-pointer"
               >
-                {rsvpSubmitted ? 'Thank You! Wishes Sent ❤' : 'Send Your Wishes'}
+                {rsvpSubmitted ? 'धन्यवाद! आपकी शुभकामनाएँ मिल गईं ❤' : 'शुभकामनाएँ भेजें'}
               </button>
             </form>
 
@@ -1027,26 +1042,18 @@ export default function App() {
                 <p className="text-sm sm:text-base font-bold text-[#4a1515]">{weddingDetails.contact.name}</p>
                 <p className="text-xs text-stone-500">{weddingDetails.contact.relationship}</p>
               </div>
-              {(weddingDetails.contact.phone || weddingDetails.contact.whatsapp) && (
-                <div className="flex items-center gap-2.5">
+              <div className="flex flex-col gap-1 text-right">
+                {weddingDetails.contact.phoneNumbers.map((number) => (
                   <a
-                    href={`tel:${weddingDetails.contact.phone}`}
-                    aria-label={`Call ${weddingDetails.contact.relationship}`}
-                    className="w-9 h-9 rounded-full bg-[#fcecd8] text-[#8b3103] flex items-center justify-center hover:bg-[#f5d9b8] transition"
+                    key={number}
+                    href={`tel:${number}`}
+                    aria-label={`संपर्क करें ${number}`}
+                    className="text-xs text-[#801b1b] hover:underline whitespace-nowrap"
                   >
-                    <Phone size={16} />
+                    <Phone size={12} className="inline mr-1" />{number}
                   </a>
-                  <a
-                    href={`https://wa.me/${weddingDetails.contact.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`WhatsApp ${weddingDetails.contact.relationship}`}
-                    className="w-9 h-9 rounded-full bg-[#fcecd8] text-[#8b3103] flex items-center justify-center hover:bg-[#f5d9b8] transition"
-                  >
-                    <MessageCircle size={16} />
-                  </a>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
           </div>
         </Card3D>
@@ -1056,7 +1063,7 @@ export default function App() {
       {/* SECTION 7: COUNTDOWN & FOOTER                             */}
       {/* ========================================================= */}
       <section
-        aria-label="Wedding countdown"
+        aria-label="विवाह दिवस की उलटी गिनती"
         className="relative w-full min-h-[760px] lg:min-h-[820px] py-14 sm:py-20 px-4 flex flex-col items-center justify-between text-center overflow-hidden"
       >
         <div className="absolute inset-0 pointer-events-none bg-[#f8e9d2]">
@@ -1081,24 +1088,24 @@ export default function App() {
             </div>
 
             <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-1">
-              Counting down to our big day
+              विवाह दिवस तक की उलटी गिनती
             </h2>
             <p className="text-xs sm:text-sm text-[#4a0d0d] max-w-md mb-4">
-              Our families are delighted that you will join us for one of the happiest days of our lives
+              इस मंगलमय अवसर पर आपका स्वागत करने के लिए दोनों परिवार उत्सुक हैं।
             </p>
             <img src={`${BASE_URL}/decorations/divider-mobile.webp`} draggable="false" className="w-36 sm:w-44 mb-5" alt="" />
 
             <div role="timer" className="grid grid-cols-4 gap-2 sm:gap-4 w-full max-w-md perspective-1000">
               {[
-                { value: timeLeft.days, label: 'Days' },
-                { value: timeLeft.hours, label: 'Hours' },
-                { value: timeLeft.minutes, label: 'Minutes' },
-                { value: timeLeft.seconds, label: 'Seconds' },
+                { value: timeLeft.days, label: 'दिन' },
+                { value: timeLeft.hours, label: 'घंटे' },
+                { value: timeLeft.minutes, label: 'मिनट' },
+                { value: timeLeft.seconds, label: 'सेकंड' },
               ].map((item) => (
                 <motion.div
                   key={item.label}
                   animate={{ rotateX: [0, 15, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity, repeatDelay: item.label === 'Seconds' ? 0.2 : 5 }}
+                  transition={{ duration: 0.8, repeat: Infinity, repeatDelay: item.label === 'सेकंड' ? 0.2 : 5 }}
                   className="bg-[#fffdf9] border-2 border-[#d4af37] rounded-2xl p-2 sm:p-3.5 shadow-inner flex flex-col items-center preserve-3d"
                 >
                   <span className="text-xl sm:text-3xl font-bold text-[#801b1b]">{item.value}</span>
@@ -1115,12 +1122,12 @@ export default function App() {
         <footer className="relative z-10 mt-8 bg-white/85 backdrop-blur-sm px-6 py-3 rounded-full border border-[#d4af37]/40 flex items-center gap-4 text-xs text-[#4a0d0d] shadow-sm">
           <p>
             <a href="https://axiomforgeco.org/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-              Developed by Saurabh Maurya · AxiomForgeCo
+              निर्माण: सौरभ मौर्य · AxiomForgeCo
             </a>
           </p>
           <div className="flex items-center gap-2 border-l border-amber-900/20 pl-3">
             <a
-              aria-label="Saurabh on Instagram"
+              aria-label="सौरभ का इंस्टाग्राम"
               href="https://www.instagram.com/m.saurabh__/"
               target="_blank"
               rel="noopener noreferrer"
