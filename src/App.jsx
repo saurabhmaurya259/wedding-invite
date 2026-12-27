@@ -446,9 +446,6 @@ export default function App() {
             </p>
 
             <div className="space-y-1.5 sm:space-y-2.5 text-[#4a0d0d]">
-              <p className="text-lg sm:text-2xl font-bold">
-                {weddingDetails.family.brideParents}
-              </p>
               <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto py-1">
                 {weddingDetails.invitation.blessing}
               </p>
@@ -459,6 +456,10 @@ export default function App() {
                 {weddingDetails.invitation.request}
               </p>
               <p lang="hi" className="font-sanskrit mx-auto block w-[min(82vw,360px)] py-0.5 text-2xl sm:text-3xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">{brideName}</p>
+              <p className="text-xs sm:text-sm italic text-amber-900 pt-1">सुपुत्री</p>
+              <p className="text-lg sm:text-2xl font-bold">
+                {weddingDetails.family.brideParents}
+              </p>
               <p className="font-serif italic text-xl text-[#c59b27]">एवं</p>
               <p lang="hi" className="font-sanskrit mx-auto block w-[min(82vw,360px)] py-0.5 text-2xl sm:text-3xl font-bold tracking-normal text-[#801b1b] drop-shadow-sm">{groomName}</p>
               <p className="text-xs sm:text-sm italic text-amber-900 pt-1">सुपुत्र</p>
