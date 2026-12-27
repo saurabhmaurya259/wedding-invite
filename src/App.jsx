@@ -281,7 +281,7 @@ export default function App() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [openपंचांगId, setOpenपंचांगId] = useState(null);
+  const [openCalendarId, setOpenपंचांगId] = useState(null);
   const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
   const [showConfetti, setShowConfetti] = useState(false);
 
@@ -601,9 +601,9 @@ export default function App() {
               <img src={`${BASE_URL}/decorations/ganpati-icon-mobile.webp`} draggable="false" className="w-20 sm:w-26 mx-auto drop-shadow-lg" alt="श्री गणेश" />
             </picture>
 
-            <p lang="sa" className="font-sanskrit text-sm sm:text-lg text-[#801b1b] font-semibold leading-relaxed mb-5">
-              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
-              निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+            <p lang="hi" className="font-sanskrit text-sm sm:text-lg text-[#801b1b] font-semibold leading-relaxed mb-5">
+              {weddingDetails.invitation.openingMantra}<br />
+              {weddingDetails.invitation.sanskritMantra}
             </p>
 
             <div className="space-y-1.5 sm:space-y-2.5 text-[#4a0d0d]">
@@ -616,12 +616,18 @@ export default function App() {
               <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto pb-2">
                 {weddingDetails.invitation.familyBlessing}
               </p>
+              <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto pb-2">
+                {weddingDetails.invitation.request}
+              </p>
               <p className="font-script text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{brideName}</p>
               <p className="font-serif italic text-xl text-[#c59b27]">एवं</p>
               <p className="font-script text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{groomName}</p>
               <p className="text-xs sm:text-sm italic text-amber-900 pt-1">सुपुत्र</p>
               <p className="text-lg sm:text-2xl font-bold">
                 {weddingDetails.family.groomParents}
+              </p>
+              <p className="text-xs sm:text-sm italic text-amber-900 pt-1">
+                पौत्र: {weddingDetails.family.groomGrandparents}
               </p>
             </div>
           </div>
@@ -659,7 +665,7 @@ export default function App() {
             </p>
 
             <div
-              aria-label="Scratch each heart to reveal our wedding date"
+              aria-label="विवाह की तिथि जानने के लिए प्रत्येक हृदय को खुरचें"
               role="group"
               className="flex flex-row items-center justify-center gap-3 sm:gap-8 my-4"
             >
@@ -727,6 +733,9 @@ export default function App() {
             <p className="text-xs sm:text-base italic text-amber-900 mb-8 sm:mb-12">
               इन मंगलमय तिथियों पर आपका सपरिवार स्वागत है।
             </p>
+            <p className="text-sm sm:text-base font-semibold text-[#801b1b] mb-6">
+              {weddingDetails.invitation.marriageRitual}
+            </p>
           </motion.div>
 
           <ol className="grid grid-cols-3 gap-2 sm:gap-5 md:gap-7 items-stretch">
@@ -787,14 +796,14 @@ export default function App() {
                       {ev.gcal && ev.outlook && ev.icsStart && ev.icsEnd && (
                         <div className="relative w-full sm:w-auto">
                           <button
-                            onClick={() => setOpenपंचांगId(openपंचांगId === ev.id ? null : ev.id)}
+                            onClick={() => setOpenपंचांगId(openCalendarId === ev.id ? null : ev.id)}
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
                           >
-                            <पंचांग size={11} />
-                            <span>पंचांग</span>
+                            <Calendar size={11} />
+                            <span>कैलेंडर</span>
                           </button>
   
-                          {openपंचांगId === ev.id && (
+                          {openCalendarId === ev.id && (
                             <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 w-36 sm:w-44 bg-white rounded-xl shadow-2xl border border-[#d4af37]/50 py-1.5 z-40 text-left text-[10px] sm:text-xs font-semibold">
                               <a
                                 href={ev.gcal}
@@ -912,6 +921,7 @@ export default function App() {
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.date} · {weddingDetails.baraat.time}</p>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.departure}</p>
               <p className="text-xs text-[#4a0d0d] mt-1">{weddingDetails.baraat.description}</p>
+              <p className="text-xs text-[#4a0d0d] mt-1">गंतव्य: {weddingDetails.baraat.destination}</p>
               <p className="text-xs font-semibold text-[#4a0d0d] mt-2">स्वागताकांक्षी</p>
               {weddingDetails.welcome.hosts.map((host) => <p key={host} className="text-xs text-[#4a0d0d]">{host}</p>)}
               <p className="text-xs font-semibold text-[#4a0d0d] mt-2">दर्शनाभिलाषी</p>
@@ -934,6 +944,7 @@ export default function App() {
                 <input
                   type="text"
                   required
+                  placeholder="अपना नाम लिखें"
                   value={rsvpName}
                   onChange={(e) => setRsvpName(e.target.value)}
                   className="w-full h-11 px-4 rounded-full border border-stone-300 focus:border-[#8b3103] focus:outline-none text-sm text-stone-800"
