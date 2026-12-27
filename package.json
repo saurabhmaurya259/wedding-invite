@@ -8,9 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test",
-    "predev": "node scripts/prepare-ams-artwork.mjs",
-    "prebuild": "node scripts/prepare-ams-artwork.mjs"
+    "test": "node --test"
   },
   "dependencies": {
     "framer-motion": "^14.9.0",
