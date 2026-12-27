@@ -507,38 +507,6 @@ export default function App() {
           </div>
         </Card3D>
 
-        <div className="relative z-10 mt-5 flex w-full flex-col items-center gap-5 lg:flex-row lg:items-center lg:justify-center lg:gap-8 lg:px-8">
-        <Card3D className="relative z-10 w-full max-w-xl mx-auto lg:w-[36%] lg:max-w-[420px] lg:mx-0">
-          <div className="bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-[#d4af37]/50 shadow-xl">
-            <h2 className="mb-2 leading-tight">
-              <span className="text-base sm:text-xl italic block text-amber-900">मिलिए</span>
-              <span lang="hi" className="font-sanskrit mx-auto block w-full max-w-[330px] text-xl sm:text-2xl font-bold tracking-wide text-[#801b1b] drop-shadow-sm">वर एवं वधू</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-[#4a0d0d] leading-relaxed">
-              आइए, हमारे नए जीवन की शुरुआत के इस पावन अवसर पर शामिल होकर अपनी शुभकामनाओं से इसे यादगार बनाइए।
-            </p>
-          </div>
-        </Card3D>
-
-        <motion.div
-          initial={{ opacity: 0, y: 42, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{ duration: 1.05, ease: "easeOut" }}
-          className="relative z-10 mt-5 w-full max-w-4xl overflow-hidden rounded-[28px] shadow-[0_22px_55px_rgba(88,34,18,0.18)] lg:mt-0 lg:flex-1 lg:max-w-[760px]"
-        >
-          <picture>
-            <source media="(min-width: 1024px)" srcSet="/wedding-art/mandap-stage-desktop.webp" />
-            <img
-              src="/wedding-art/mandap-stage.webp"
-              alt="लाल मखमली पर्दों और पुष्प-सज्जा से सजा विवाह मंडप"
-              loading="lazy"
-              className="block h-auto w-full object-cover"
-            />
-          </picture>
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#5b2018]/15 to-transparent pointer-events-none" />
-        </motion.div>
-        </div>
       </section>
 
       {/* ========================================================= */}
