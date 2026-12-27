@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated AMS Vasudeva heading artwork (extracted from the committed archive)
+/public/ams-vasudeva/
