@@ -305,11 +305,11 @@ export default function App() {
               आप सपरिवार सादर आमंत्रित हैं
             </span>
 
-            <h2 className="font-script text-6xl sm:text-7xl md:text-8xl text-[#fffdf9] drop-shadow-md my-2">
+            <h2 className="font-ams-vasudeva text-6xl sm:text-7xl md:text-8xl text-[#fffdf9] drop-shadow-md my-2">
               {brideName}
             </h2>
             <span className="font-serif italic text-3xl text-[#d4af37] my-1">&amp;</span>
-            <h2 className="font-script text-6xl sm:text-7xl md:text-8xl text-[#fffdf9] drop-shadow-md my-2">
+            <h2 className="font-ams-vasudeva text-6xl sm:text-7xl md:text-8xl text-[#fffdf9] drop-shadow-md my-2">
               {groomName}
             </h2>
 
@@ -385,7 +385,7 @@ export default function App() {
           <p className="mb-2 text-[9px] sm:text-xs uppercase tracking-[0.28em] font-semibold text-[#8b4b22] drop-shadow-sm">
             अपने परिवारों के साथ
           </p>
-          <h1 className="flex flex-col items-center font-script text-[#6d171d] drop-shadow-[0_2px_10px_rgba(255,247,230,0.85)] leading-[0.88]">
+          <h1 className="flex flex-col items-center font-ams-vasudeva text-[#6d171d] drop-shadow-[0_2px_10px_rgba(255,247,230,0.85)] leading-[0.88]">
             <span className="text-6xl sm:text-7xl md:text-6xl lg:text-7xl">{brideName}</span>
             <span className="my-1 font-serif text-2xl sm:text-3xl md:text-3xl text-[#b88428]">&amp;</span>
             <span className="text-6xl sm:text-7xl md:text-6xl lg:text-7xl">{groomName}</span>
@@ -458,9 +458,9 @@ export default function App() {
               <p className="text-xs sm:text-sm italic text-amber-900 max-w-md mx-auto pb-2">
                 {weddingDetails.invitation.request}
               </p>
-              <p className="font-script text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{brideName}</p>
+              <p className="font-ams-vasudeva text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{brideName}</p>
               <p className="font-serif italic text-xl text-[#c59b27]">एवं</p>
-              <p className="font-script text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{groomName}</p>
+              <p className="font-ams-vasudeva text-5xl sm:text-6xl text-[#801b1b] py-0.5 drop-shadow-sm">{groomName}</p>
               <p className="text-xs sm:text-sm italic text-amber-900 pt-1">सुपुत्र</p>
               <p className="text-lg sm:text-2xl font-bold">
                 {weddingDetails.family.groomParents}
@@ -497,7 +497,7 @@ export default function App() {
 
         <Card3D className="relative z-10 w-full max-w-2xl mx-auto mb-8">
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-10 rounded-3xl border-2 border-[#d4af37]/50 shadow-[0_20px_50px_rgba(74,13,13,0.16)] relative">
-            <p className="font-script text-4xl sm:text-6xl text-[#801b1b] mb-3">विवाह की शुभ तिथि</p>
+            <p className="font-ams-vasudeva text-4xl sm:text-6xl text-[#801b1b] mb-3">विवाह की शुभ तिथि</p>
             <p className="text-3xl sm:text-5xl md:text-6xl font-bold text-[#4a0d0d] tracking-wide">
               {dateLabel}
             </p>
@@ -512,7 +512,7 @@ export default function App() {
           <div className="bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-[#d4af37]/50 shadow-xl">
             <h2 className="mb-2 leading-tight">
               <span className="text-base sm:text-xl italic block text-amber-900">मिलिए</span>
-              <span className="font-script text-4xl sm:text-6xl text-[#801b1b]">वर एवं वधू</span>
+              <span className="font-ams-vasudeva text-4xl sm:text-6xl text-[#801b1b]">वर एवं वधू</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#4a0d0d] leading-relaxed">
               आइए, हमारे नए जीवन की शुरुआत के इस पावन अवसर पर शामिल होकर अपनी शुभकामनाओं से इसे यादगार बनाइए।
@@ -556,7 +556,7 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-script text-5xl sm:text-6xl text-[#801b1b] mb-1">मांगलिक कार्यक्रम</h2>
+            <h2 className="font-ams-vasudeva text-5xl sm:text-6xl text-[#801b1b] mb-1">मांगलिक कार्यक्रम</h2>
             <p className="text-xs sm:text-base italic text-amber-900 mb-8 sm:mb-12">
               इन मंगलमय तिथियों पर आपका सपरिवार स्वागत है।
             </p>
@@ -581,7 +581,7 @@ export default function App() {
                         <span className="text-[7px] sm:text-[11px] uppercase tracking-wider text-amber-900 font-bold">
                           {ev.date}
                         </span>
-                        <h3 className="font-script text-xl sm:text-4xl md:text-5xl text-[#801b1b] my-0.5 leading-none">
+                        <h3 className="font-ams-vasudeva text-xl sm:text-4xl md:text-5xl text-[#801b1b] my-0.5 leading-none">
                           {ev.title}
                         </h3>
                         {ev.time && <span className="text-[8px] sm:text-xs font-bold text-[#4a0d0d]">{ev.time}</span>}
@@ -679,7 +679,7 @@ export default function App() {
         aria-label="विवाह हैशटैग"
         className="py-10 sm:py-12 px-4 bg-[#fdf6e9] border-y border-[#d4af37]/30 text-center flex flex-col items-center"
       >
-        <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-2">हमारा विवाह हैशटैग</h2>
+        <h2 className="font-ams-vasudeva text-4xl sm:text-5xl text-[#801b1b] mb-2">हमारा विवाह हैशटैग</h2>
         <motion.button
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
@@ -727,7 +727,7 @@ export default function App() {
 
         <Card3D className="relative z-10 w-full max-w-lg mx-auto my-4 md:my-0 md:w-[36%] md:max-w-[410px] md:mx-0">
           <div className="h-full bg-white/88 backdrop-blur-md p-6 sm:p-8 rounded-3xl border-2 border-[#d4af37]/50 shadow-xl">
-            <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-2">
+            <h2 className="font-ams-vasudeva text-4xl sm:text-5xl text-[#801b1b] mb-2">
               वैवाहिक स्थल
             </h2>
             <h3 className="text-xl sm:text-2xl font-bold text-[#4a0d0d]">{venueName}</h3>
@@ -925,7 +925,7 @@ export default function App() {
               <img src={`${BASE_URL}/decorations/ornament-burst-mobile.webp`} draggable="false" className="w-16 sm:w-24 opacity-80 scale-x-[-1]" alt="" />
             </div>
 
-            <h2 className="font-script text-4xl sm:text-5xl text-[#801b1b] mb-1">
+            <h2 className="font-ams-vasudeva text-4xl sm:text-5xl text-[#801b1b] mb-1">
               विवाह दिवस तक की उलटी गिनती
             </h2>
             <p className="text-xs sm:text-sm text-[#4a0d0d] max-w-md mb-4">
