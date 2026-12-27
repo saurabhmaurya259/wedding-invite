@@ -466,9 +466,6 @@ export default function App() {
               <p className="text-base sm:text-xl font-bold">
                 {weddingDetails.family.groomParents}
               </p>
-              <p className="text-xs sm:text-sm italic text-amber-900 pt-1">
-                पौत्र: {weddingDetails.family.groomGrandparents}
-              </p>
             </div>
           </div>
         </Card3D>
