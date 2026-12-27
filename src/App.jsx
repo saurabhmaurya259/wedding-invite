@@ -546,8 +546,9 @@ export default function App() {
                         alt=""
                       />
                       <div className="relative z-10 flex flex-col items-center text-center px-1 sm:px-4">
-                        <span className="text-[7px] sm:text-[11px] uppercase tracking-wider text-amber-900 font-bold">
-                          {ev.date}
+                        <span className="block w-full min-w-0 max-w-full px-0.5 text-[6px] sm:text-[10px] md:text-[11px] leading-tight text-amber-900 font-bold">
+                          <span className="block whitespace-nowrap">{ev.date.split(', ')[0]}</span>
+                          <span className="block whitespace-nowrap">{ev.date.split(', ')[1] ?? ''}</span>
                         </span>
                         <h3 className="my-0.5 w-full leading-none">
                           <span lang="hi" className="font-sanskrit mx-auto block w-full text-[10px] sm:text-sm md:text-base font-bold leading-snug text-[#801b1b]">{ev.title}</span>
