@@ -5,6 +5,12 @@
   --font-sanskrit: "Noto Sans Devanagari", serif;
 }
 
+/* Keep Devanagari words joined; wide letter spacing breaks matras and conjuncts. */
+.font-sanskrit {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
 @keyframes swing {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }

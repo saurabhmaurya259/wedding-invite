@@ -301,7 +301,7 @@ export default function App() {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="relative z-10 flex flex-col items-center max-w-md mx-auto"
           >
-            <span className="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold mb-3">
+            <span className="text-xs uppercase tracking-normal text-[#d4af37] font-semibold mb-3">
               आप सपरिवार सादर आमंत्रित हैं
             </span>
 

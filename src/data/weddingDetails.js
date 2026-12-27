@@ -6,13 +6,13 @@ export const weddingDetails = {
   couple: {
     brideName: 'मुस्कान गुप्ता',
     groomName: 'स्वास्तिक गुप्ता',
-    dateLabel: '२९ जनवरी २०२७',
+    dateLabel: '29 जनवरी 2027',
     hashtag: '#MuskanWedsSwastik',
   },
   date: {
-    day: '२९',
+    day: '29',
     month: 'जनवरी',
-    year: '२०२७',
+    year: '2027',
     // Countdown विवाह दिवस की शुरुआत तक है; शुभ लग्न का समय अभी उपलब्ध नहीं है।
     countdownTarget: '2027-01-29T00:00:00+05:30',
   },
@@ -35,7 +35,7 @@ export const weddingDetails = {
     mapLink: 'https://maps.app.goo.gl/9yb7h92bwDJQQM1y5?g_st=aw',
   },
   baraat: {
-    date: 'शुक्रवार, २९ जनवरी २०२७',
+    date: 'शुक्रवार, 29 जनवरी 2027',
     time: 'प्रातः ८:०० बजे',
     departure: 'निज निवास: २६/२, काली मठिया मंदिर के सामने, शास्त्री नगर, कानपुर',
     destination: 'रॉयल ऑर्किड मोटल, एन.एच.-२७, छदवारा, बाराबंकी',
@@ -44,7 +44,7 @@ export const weddingDetails = {
   events: [
     {
       id: 1,
-      date: 'बुधवार, २७ जनवरी २०२७',
+      date: 'बुधवार, 27 जनवरी 2027',
       title: 'मातृ पूजन',
       time: '',
       venue: '',
@@ -54,7 +54,7 @@ export const weddingDetails = {
     },
     {
       id: 2,
-      date: 'शुक्रवार, २९ जनवरी २०२७',
+      date: 'शुक्रवार, 29 जनवरी 2027',
       title: 'शुभ विवाह',
       time: 'शुभ लग्नानुसार',
       venue: 'रॉयल ऑर्किड मोटल',
@@ -64,7 +64,7 @@ export const weddingDetails = {
     },
     {
       id: 3,
-      date: 'शनिवार, ३० जनवरी २०२७',
+      date: 'शनिवार, 30 जनवरी 2027',
       title: 'छलके नयन',
       time: '',
       venue: '',
