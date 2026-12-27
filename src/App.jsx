@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { MapPin, पंचांग, Copy, Check, Phone, MessageCircle, Bell } from 'lucide-react';
+import { MapPin, Calendar, Copy, Check, Phone, Bell } from 'lucide-react';
 import { weddingDetails } from './data/weddingDetails';
 
 const BASE_URL = weddingDetails.assets.baseUrl;
@@ -281,7 +281,7 @@ export default function App() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [openCalendarId, setOpenपंचांगId] = useState(null);
+  const [openCalendarId, setOpenकैलेंडरId] = useState(null);
   const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
   const [showConfetti, setShowConfetti] = useState(false);
 
@@ -796,7 +796,7 @@ export default function App() {
                       {ev.gcal && ev.outlook && ev.icsStart && ev.icsEnd && (
                         <div className="relative w-full sm:w-auto">
                           <button
-                            onClick={() => setOpenपंचांगId(openCalendarId === ev.id ? null : ev.id)}
+                            onClick={() => setOpenकैलेंडरId(openCalendarId === ev.id ? null : ev.id)}
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#801b1b] text-[#801b1b] text-[9px] sm:text-xs uppercase tracking-wider font-semibold hover:bg-[#801b1b] hover:text-white transition cursor-pointer"
                           >
                             <Calendar size={11} />
@@ -811,7 +811,7 @@ export default function App() {
                                 rel="noopener noreferrer"
                                 className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
                               >
-                                Google पंचांग
+                                गूगल कैलेंडर
                               </a>
                               <a
                                 href={ev.outlook}
@@ -819,7 +819,7 @@ export default function App() {
                                 rel="noopener noreferrer"
                                 className="block px-3 py-1.5 hover:bg-amber-50 text-[#4a0d0d]"
                               >
-                                Outlook पंचांग
+                                आउटलुक कैलेंडर
                               </a>
                               <button
                                 onClick={() => downloadIcs(ev)}
