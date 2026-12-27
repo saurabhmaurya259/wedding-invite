@@ -554,9 +554,15 @@ export default function App() {
                         <h3 className="my-0.5 w-full leading-none">
                           <span lang="hi" className="font-sanskrit mx-auto block w-full text-[10px] sm:text-sm md:text-base font-bold leading-snug text-[#801b1b]">{ev.title}</span>
                         </h3>
-                        {ev.time && <span className="text-[8px] sm:text-xs font-bold text-[#4a0d0d]">{ev.time}</span>}
+                        {ev.time && <span className="hidden sm:block sm:text-xs font-bold text-[#4a0d0d]">{ev.time}</span>}
                       </div>
                     </div>
+
+                    {ev.time && (
+                      <p lang="hi" className="sm:hidden text-[11px] leading-relaxed font-bold text-[#4a0d0d] text-center">
+                        {ev.time}
+                      </p>
+                    )}
 
                     {ev.description && (
                       <p className="text-[9px] sm:text-xs text-[#4a0d0d] leading-relaxed px-1 my-2">
